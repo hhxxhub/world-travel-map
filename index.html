@@ -16,53 +16,94 @@
   header h1 { font-size:28px; letter-spacing:2px; }
   header p { margin-top:8px; color:#bcd2da; font-size:14px; }
   .container { max-width:1200px; margin:0 auto; padding:0 20px 40px; }
-  .legend { display:flex; flex-wrap:wrap; gap:18px; justify-content:center; background:rgba(255,255,255,.06); padding:14px 22px; border-radius:14px; margin-bottom:22px; font-size:13px; }
+
+  .legend {
+    display:flex; flex-wrap:wrap; gap:18px; justify-content:center;
+    background:rgba(255,255,255,.06); padding:14px 22px; border-radius:14px;
+    margin-bottom:22px; font-size:13px;
+  }
   .legend-item { display:flex; align-items:center; gap:8px; }
   .dot { width:12px; height:12px; border-radius:50%; display:inline-block; }
   .dot.cheap { background:#38c172; }
   .dot.mid { background:#f6b73c; }
   .dot.high { background:#e74c3c; }
-  .map-wrap { position:relative; background:rgba(0,0,0,.25); border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,.1); cursor:grab; }
-  .map-wrap.dragging { cursor:grabbing; }
+
+  .map-wrap {
+    position:relative; background:rgba(0,0,0,.25);
+    border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,.1);
+  }
   svg.map { width:100%; height:auto; display:block; }
-  .map-toolbar { position:absolute; top:14px; right:14px; display:flex; flex-direction:column; gap:6px; z-index:5; }
-  .map-toolbar button { width:34px; height:34px; border-radius:10px; border:1px solid rgba(255,255,255,.22); background:rgba(18,42,52,.85); color:#eee; font-size:16px; line-height:1; cursor:pointer; }
-  .map-toolbar button:hover { background:rgba(56,193,114,.35); }
+
+  .map-wrap { cursor:default; }
   .spot { cursor:pointer; }
-  .spot circle.main { transition: transform .2s; }
-  .spot:hover circle.main { r:14; }
+  .spot circle.main { transition: r .2s, fill .2s; }
+  .spot:hover circle.main { r:10; }
   .spot text { font-size:11px; fill:#fff; font-weight:600; }
-  .spot text.price { font-size:10px; font-weight:700; stroke:#0f2229; stroke-width:3px; paint-order:stroke; stroke-linejoin:round; }
+  .spot text.price {
+    font-size:10px; font-weight:700;
+    stroke:#0f2229; stroke-width:3px; paint-order:stroke; stroke-linejoin:round;
+  }
+
+  /* 筛选 */
   .filters { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:18px 0; }
-  .filters button { background:rgba(255,255,255,.08); color:#eee; border:1px solid rgba(255,255,255,.15); padding:8px 16px; border-radius:20px; font-size:13px; cursor:pointer; }
+  .filters button {
+    background:rgba(255,255,255,.08); color:#eee; border:1px solid rgba(255,255,255,.15);
+    padding:8px 16px; border-radius:20px; font-size:13px; cursor:pointer;
+  }
   .filters button.active { background:#38c172; border-color:#38c172; }
-  .detail { margin-top:22px; background:rgba(255,255,255,.07); border-radius:18px; padding:24px; display:grid; grid-template-columns: 1.1fr 1fr; gap:24px; }
+
+  /* 详情面板 */
+  .detail {
+    margin-top:22px; background:rgba(255,255,255,.07);
+    border-radius:18px; padding:24px; display:grid;
+    grid-template-columns: 1.1fr 1fr; gap:24px;
+  }
   .detail h2 { font-size:20px; margin-bottom:6px; }
   .detail .region { color:#8fd3e8; font-size:13px; margin-bottom:14px; }
   .detail .desc { font-size:13px; line-height:1.8; color:#dde7ea; }
   .detail h4 { font-size:14px; margin:16px 0 10px; color:#ffd873; }
   .route-list { list-style:none; }
-  .route-list li { padding:10px 0; border-bottom:1px dashed rgba(255,255,255,.15); display:flex; justify-content:space-between; gap:10px; font-size:13px; }
+  .route-list li {
+    padding:10px 0; border-bottom:1px dashed rgba(255,255,255,.15);
+    display:flex; justify-content:space-between; gap:10px; font-size:13px;
+  }
   .route-list li:last-child { border-bottom:none; }
   .route-name { color:#eee; }
   .price { font-weight:700; color:#ffd873; white-space:nowrap; }
   .spots-list { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
-  .spots-list span { background:rgba(255,255,255,.1); padding:5px 11px; border-radius:12px; font-size:12px; }
-  .detail-photo { margin-top:16px; border-radius:14px; overflow:hidden; height:180px; border:1px solid rgba(255,255,255,.12); }
+  .spots-list span {
+    background:rgba(255,255,255,.1); padding:5px 11px; border-radius:12px; font-size:12px;
+  }
+  .detail-photo {
+    margin-top:16px; border-radius:14px; overflow:hidden; height:180px;
+    border:1px solid rgba(255,255,255,.12);
+  }
   .detail-photo img { width:100%; height:100%; object-fit:cover; display:block; }
   .detail-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
   .detail-gallery .g-item { border-radius:10px; overflow:hidden; height:90px; border:1px solid rgba(255,255,255,.1); }
   .detail-gallery .g-item img { width:100%; height:100%; object-fit:cover; display:block; }
+  .card-photo { height:140px; border-radius:12px; overflow:hidden; margin-bottom:14px; }
+  .card-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* 区域卡片 */
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:26px; }
-  .card { background:rgba(255,255,255,.07); border-radius:16px; padding:20px; border-top:3px solid #38c172; }
+  .card {
+    background:rgba(255,255,255,.07); border-radius:16px; padding:20px;
+    border-top:3px solid #38c172;
+  }
   .card.mid { border-top-color:#f6b73c; }
   .card.high { border-top-color:#e74c3c; }
   .card h3 { font-size:17px; margin-bottom:4px; }
   .card .tag { font-size:12px; color:#bcd2da; margin-bottom:12px; }
   .card p { font-size:13px; line-height:1.7; color:#dde7ea; }
   .card .budget { margin-top:12px; font-size:14px; font-weight:700; color:#ffd873; }
+  .card .route { margin-top:8px; font-size:12px; color:#bcd2da; line-height:1.7; }
+
   .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin-top:26px; }
-  .g-card { background:rgba(255,255,255,.07); border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.08); cursor:pointer; transition:transform .2s; }
+  .g-card {
+    background:rgba(255,255,255,.07); border-radius:16px; overflow:hidden;
+    border:1px solid rgba(255,255,255,.08); cursor:pointer; transition:transform .2s;
+  }
   .g-card:hover { transform:translateY(-4px); }
   .g-card .g-photo { height:130px; overflow:hidden; }
   .g-card .g-photo img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -74,27 +115,39 @@
   .g-tag.high { background:rgba(231,76,60,.2); color:#ff9b8f; }
   .g-card .g-price { font-size:12px; color:#bcd2da; }
   .note { margin-top:22px; font-size:12px; color:#9db8c0; text-align:center; line-height:1.7; }
-  @media (max-width:760px){ .detail { grid-template-columns:1fr; } header h1 { font-size:22px; } }
+
+  @media (max-width:760px){
+    .detail { grid-template-columns:1fr; }
+    header h1 { font-size:22px; }
+    /* 小屏不缩放：地图保持固定比例，可左右滑动查看 */
+    .map-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    svg.map { min-width:780px; }
+  }
 </style>
 </head>
 <body>
+
 <header>
   <h1>🌍 世界旅游地图</h1>
   <p>热门目的地 · 代表性景点 · 推荐线路 · 跟团参考花费（人民币，淡旺季浮动，仅供参考）</p>
 </header>
+
 <div class="container">
+
   <div class="legend">
     <div class="legend-item"><span class="dot cheap"></span>经济型（人均 ¥5k 以内）</div>
     <div class="legend-item"><span class="dot mid"></span>中档（人均 ¥5k–12k）</div>
     <div class="legend-item"><span class="dot high"></span>高端（人均 ¥12k 以上）</div>
   </div>
-  <p style="text-align:center;font-size:12px;color:#9fc3cc;margin:6px 0 0;">圆点下方为该目的地参考起价（人均，人民币），点击圆点查看完整线路与团费</p>
+  <p style="text-align:center;font-size:12px;color:#9fc3cc;margin:6px 0 0;">圆点上方为目的地实景小图与名称，下方为参考起价（人均，人民币），点击标注查看完整线路与团费</p>
+
   <div class="filters" id="filters">
     <button class="active" data-filter="all">全部</button>
     <button data-filter="cheap">经济型</button>
     <button data-filter="mid">中档</button>
     <button data-filter="high">高端</button>
   </div>
+
   <div class="map-wrap" id="mapWrap">
     <svg class="map" id="mapSvg" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg">
       <g id="world">
@@ -111,12 +164,8 @@
         <g id="markers"></g>
       </g>
     </svg>
-    <div class="map-toolbar">
-      <button id="zoomIn" title="放大">＋</button>
-      <button id="zoomOut" title="缩小">－</button>
-      <button id="zoomReset" title="复位">⟲</button>
-    </div>
   </div>
+
   <div class="detail">
     <div>
       <h2 id="d-title">点击地图上的景点标注</h2>
@@ -136,40 +185,238 @@
       </ul>
     </div>
   </div>
+
   <div class="cards" id="cards"></div>
+
   <h3 style="margin:30px 0 6px; font-size:18px;">📍 目的地实景一览</h3>
   <p style="font-size:13px;color:#bcd2da;">点击任意卡片，可在上方查看景点介绍、推荐线路与跟团花费。</p>
   <div class="gallery" id="gallery"></div>
-  <p class="note">* 以上花费为公开市场常规跟团游参考区间，受出发城市、出行季节、酒店星级、机票折扣及签证费用影响较大，实际以旅行社报价为准。<br>* 地图为示意布局，标注位置不代表精确地理坐标；出境游请提前确认签证、护照有效期及当地入境政策。</p>
+
+  <p class="note">
+    * 以上花费为公开市场常规跟团游参考区间，受出发城市、出行季节、酒店星级、机票折扣及签证费用影响较大，实际以旅行社报价为准。<br>
+    * 地图为示意布局，标注位置不代表精确地理坐标；出境游请提前确认签证、护照有效期及当地入境政策。
+  </p>
 </div>
+
 <script>
+// tier: cheap 经济型 / mid 中档 / high 高端
 const data = [
-  { id:"beijing", x:740, y:120, tier:"cheap", title:"中国 · 北京", region:"东亚 · 国内", desc:"首都经典环线，历史古迹与都市景观并存：中轴线上的故宫、天安门，北方雄关八达岭长城，皇家园林颐和园，天坛祭天建筑群，行程成熟轻松，适合首次到访。", spots:["故宫博物院","八达岭长城","颐和园","天坛公园","南锣鼓巷","鸟巢水立方"], routes:[["北京经典 3 日（市区+长城）","¥1.5k–3k"],["北京+承德避暑山庄 5 日","¥3k–4.5k"],["北京+天津双城 4 日","¥2.5k–4k"]]},
-  { id:"xian", x:690, y:155, tier:"cheap", title:"中国 · 西安", region:"东亚 · 国内", desc:"十三朝古都，兵马俑军阵、古城墙、大雁塔、回民街构成历史文化线，可延伸华山登山与洛阳龙门石窟，是西北游的核心起点。", spots:["秦始皇兵马俑","西安古城墙","大雁塔","回民街","华清宫","大唐不夜城"], routes:[["西安市区+兵马俑 3 日","¥1.5k–2.8k"],["西安+华山 4 日","¥2.5k–4k"],["西安+洛阳河南线 5 日","¥3k–4.5k"]]},
-  { id:"chengdu", x:660, y:205, tier:"cheap", title:"中国 · 成都", region:"东亚 · 国内", desc:"天府之国，慢生活与美食并存：大熊猫繁育基地、宽窄巷子、锦里、都江堰、青城山，可衔接九寨沟、黄龙与川西高原风光。", spots:["熊猫基地","宽窄巷子","锦里古街","都江堰","青城山","武侯祠"], routes:[["成都市区+熊猫 3 日","¥1.5k–2.8k"],["成都+九寨沟黄龙 5 日","¥3.5k–5.5k"],["成都+乐山峨眉山 4 日","¥2.8k–4.5k"]]},
-  { id:"tokyo", x:870, y:155, tier:"mid", title:"日本 · 东京", region:"东亚 · 中档", desc:"都市与传统交融：浅草寺雷门、晴空塔、涩谷十字路口，近郊富士山、箱根温泉、镰仓海岸，常与大阪、京都、奈良连线逛本州。", spots:["浅草寺","晴空塔","涩谷十字路口","富士山五合目","箱根温泉","镰仓海岸"], routes:[["东京+箱根富士山 5 日","¥6k–9k"],["日本本州东京大阪京都 7 日","¥7k–11k"],["北海道札幌小樽 6 日","¥8k–13k"]]},
-  { id:"seoul", x:795, y:120, tier:"cheap", title:"韩国 · 首尔", region:"东亚 · 经济型", desc:"韩流与古城结合：景福宫、明洞、弘大、汉江公园，近郊济州岛海岛、南怡岛，签证便利、航程短，适合短途周末游。", spots:["景福宫","明洞商圈","弘大街区","汉江公园","济州岛","南怡岛"], routes:[["首尔+济州岛 5 日","¥3.5k–5.5k"],["首尔近郊小法兰西 4 日","¥3k–4.5k"],["首尔+釜山 5 日","¥3.5k–5k"]]},
-  { id:"bangkok", x:716, y:275, tier:"cheap", title:"泰国 · 曼谷", region:"东南亚 · 经济型", desc:"性价比出境首选，金碧辉煌的大皇宫、玉佛寺，湄南河沿岸寺庙，丹嫩沙多水上市场，可延伸芭提雅海滨、清迈古城或普吉岛跳岛。", spots:["大皇宫玉佛寺","湄南河","水上市场","芭提雅海滩","清迈古城","普吉岛"], routes:[["曼谷+芭提雅 6 日","¥3k–5k"],["曼谷+清迈北南线 7 日","¥3.5k–5.5k"],["普吉岛海岛跳岛 5 日","¥3.5k–6k"]]},
-  { id:"singapore", x:830, y:315, tier:"mid", title:"新加坡", region:"东南亚 · 中档", desc:"花园城市，干净有序：滨海湾花园、鱼尾狮公园、圣淘沙岛、乌节路，城市景观与亲子乐园集中，适合短途精致游。", spots:["滨海湾花园","鱼尾狮公园","圣淘沙岛","乌节路","新加坡动物园","克拉码头"], routes:[["新加坡城市精华 4 日","¥6k–9k"],["新加坡+民丹岛 5 日","¥7k–10k"],["新马双子星（新+马）6 日","¥6k–9k"]]},
-  { id:"kuala", x:760, y:305, tier:"cheap", title:"马来西亚 · 吉隆坡", region:"东南亚 · 经济型", desc:"双子塔地标、茨厂街、国家清真寺，近郊马六甲古城、云顶高原，可与槟城美食、沙巴海岛连线，物价友好。", spots:["双子塔","茨厂街","国家清真寺","马六甲古城","云顶高原","槟城"], routes:[["吉隆坡+马六甲 5 日","¥3k–5k"],["吉隆坡+槟城美食线 6 日","¥3.5k–5.5k"],["沙巴亚庇海岛 5 日","¥4k–6k"]]},
-  { id:"hanoi", x:668, y:238, tier:"cheap", title:"越南 · 河内", region:"东南亚 · 经济型", desc:"法式殖民风情与传统街巷并存：还剑湖、三十六行街、河内大教堂，下龙湾喀斯特海湾为世界遗产，可延伸岘港、胡志明市。", spots:["还剑湖","三十六行街","河内大教堂","下龙湾","岘港","会安古城"], routes:[["河内+下龙湾 4 日","¥2.5k–4k"],["河内+岘港会安 6 日","¥3.5k–5.5k"],["越南北南环线 8 日","¥4.5k–7k"]]},
-  { id:"newdelhi", x:600, y:160, tier:"mid", title:"印度 · 新德里", region:"南亚 · 中档", desc:"历史与宗教氛围浓厚：红堡、顾特卜塔、印度门，近郊阿格拉泰姬陵、斋浦尔粉色之城，构成经典金三角线路。", spots:["红堡","印度门","顾特卜塔","泰姬陵","斋浦尔","风之宫殿"], routes:[["德里+阿格拉+斋浦尔金三角 7 日","¥7k–11k"],["印度北部文化线 9 日","¥8k–13k"]]},
-  { id:"paris", x:420, y:120, tier:"high", title:"法国 · 巴黎", region:"欧洲 · 高端", desc:"浪漫与艺术之都：埃菲尔铁塔、卢浮宫、塞纳河、香榭丽舍大街、凡尔赛宫，是法意瑞西线的核心站点，周边可逛里昂、尼斯蔚蓝海岸。", spots:["埃菲尔铁塔","卢浮宫","塞纳河","凡尔赛宫","香榭丽舍","尼斯海岸"], routes:[["法意瑞经典 10–12 日","¥12k–22k"],["法国深度 8 日（巴黎+蔚蓝海岸）","¥11k–18k"],["巴黎+卢瓦尔河谷城堡 6 日","¥10k–16k"]]},
-  { id:"rome", x:475, y:145, tier:"high", title:"意大利 · 罗马", region:"欧洲 · 高端", desc:"千年古城：斗兽场、许愿池、万神殿、梵蒂冈博物馆，可延伸佛罗伦萨、威尼斯、米兰、五渔村，艺术与古城之旅丰富。", spots:["罗马斗兽场","许愿池","万神殿","梵蒂冈","佛罗伦萨","威尼斯"], routes:[["意大利深度 8 日","¥11k–18k"],["法意瑞连线（见巴黎线）","¥12k–22k"],["意大利南部+西西里 10 日","¥13k–20k"]]},
-  { id:"barcelona", x:400, y:155, tier:"high", title:"西班牙 · 巴塞罗那", region:"欧洲 · 高端", desc:"高迪建筑与地中海风情：圣家堂、巴特罗之家、兰布拉大道、哥特区，可延伸马德里、塞维利亚、安达卢西亚白色小镇。", spots:["圣家堂","巴特罗之家","兰布拉大道","哥特区","马德里","塞维利亚"], routes:[["西班牙葡萄牙 10–12 日","¥11k–18k"],["西班牙南部安达卢西亚 8 日","¥10k–16k"],["巴萨+马德里双城 7 日","¥10k–15k"]]},
-  { id:"swiss", x:475, y:95, tier:"high", title:"瑞士 · 阿尔卑斯", region:"欧洲 · 高端", desc:"雪山湖泊风光：少女峰、马特洪峰、日内瓦湖、卢塞恩古城、因特拉肯，火车观景路线成熟，常与法意连成西线。", spots:["少女峰","马特洪峰","日内瓦湖","卢塞恩","因特拉肯","苏黎世"], routes:[["瑞士深度 8 日","¥15k–24k"],["法意瑞 12 日连线","¥12k–22k"],["瑞士+奥地利阿尔卑 10 日","¥14k–22k"]]},
-  { id:"london", x:380, y:85, tier:"high", title:"英国 · 伦敦", region:"欧洲 · 高端", desc:"经典英伦：大本钟、伦敦眼、大英博物馆、白金汉宫、威斯敏斯特教堂，可延伸爱丁堡、湖区、牛津剑桥，历史街区保存完整。", spots:["大本钟","伦敦眼","大英博物馆","白金汉宫","爱丁堡","湖区"], routes:[["英国英格兰+苏格兰 10 日","¥14k–22k"],["伦敦+牛津剑桥 7 日","¥12k–18k"],["英国爱尔兰连线 12 日","¥15k–24k"]]},
-  { id:"kenya", x:480, y:250, tier:"mid", title:"肯尼亚 · 马赛马拉", region:"非洲 · 中档至高端", desc:"动物大迁徙核心观测地，乘越野车追踪狮子、象群、角马、斑马，兼顾安博塞利乞力马扎罗山景与内罗毕城市风貌。", spots:["马赛马拉","安博塞利","乞力马扎罗山","内罗毕","纳瓦沙湖","桑布鲁"], routes:[["肯尼亚 8 天越野团","¥10k–16k"],["肯尼亚+坦桑尼亚大迁徙 10 日","¥14k–22k"],["东非野奢 12 日","¥18k–30k"]]},
-  { id:"egypt", x:440, y:200, tier:"mid", title:"埃及 · 开罗", region:"非洲 · 中档", desc:"千年文明：金字塔、狮身人面像、埃及博物馆、卡尔纳克神庙，尼罗河游船串联卢克索、阿斯旺，沙漠与红海度假可选。", spots:["吉萨金字塔","狮身人面像","埃及博物馆","卢克索神庙","尼罗河","红海赫尔格达"], routes:[["埃及开罗+卢克索 8 日","¥7k–12k"],["埃及尼罗河游轮 10 日","¥9k–15k"],["埃及+红海度假 10 日","¥10k–16k"]]},
-  { id:"morocco", x:375, y:235, tier:"mid", title:"摩洛哥 · 马拉喀什", region:"非洲 · 中档", desc:"北非风情：红色古城马拉喀什、卡萨布兰卡哈桑二世清真寺、菲斯老城、撒哈拉沙漠、蓝色小镇舍夫沙万，色彩浓郁出片。", spots:["马拉喀什","卡萨布兰卡","菲斯老城","撒哈拉沙漠","舍夫沙万","瓦尔扎扎特"], routes:[["摩洛哥环线 10 日","¥9k–14k"],["摩洛哥深度+沙漠 12 日","¥11k–17k"],["西葡摩三国连线 14 日","¥13k–20k"]]},
-  { id:"ny", x:215, y:135, tier:"high", title:"美国 · 纽约", region:"北美 · 高端", desc:"美东门户：自由女神像、时代广场、帝国大厦、大都会博物馆、中央公园，常与华盛顿、波士顿、费城连线游览。", spots:["自由女神像","时代广场","帝国大厦","大都会博物馆","中央公园","华盛顿"], routes:[["美东 10 天跟团","¥16k–26k"],["纽约+华盛顿+波士顿 9 日","¥15k–24k"],["美东+尼亚加拉瀑布 11 日","¥17k–27k"]]},
-  { id:"la", x:120, y:180, tier:"high", title:"美国 · 洛杉矶", region:"北美 · 高端", desc:"西海岸娱乐之都：好莱坞、环球影城、圣莫尼卡海滩，常与旧金山、拉斯维加斯、大峡谷、黄石公园连线。", spots:["好莱坞","环球影城","圣莫尼卡海滩","旧金山","拉斯维加斯","大峡谷"], routes:[["美西 10 天跟团","¥15k–25k"],["洛杉矶+旧金山+拉斯维加斯 8 日","¥14k–22k"],["美西+黄石公园 12 日","¥18k–28k"]]},
-  { id:"vancouver", x:140, y:100, tier:"high", title:"加拿大 · 温哥华", region:"北美 · 高端", desc:"西海岸花园城市：斯坦利公园、格兰维尔岛、惠斯勒雪山，可延伸落基山脉班夫、贾斯珀国家公园与尼亚加拉瀑布。", spots:["斯坦利公园","格兰维尔岛","惠斯勒","班夫国家公园","贾斯珀","尼亚加拉瀑布"], routes:[["加拿大落基山 10 日","¥16k–25k"],["温哥华+班夫+卡尔加里 9 日","¥15k–23k"],["加东多伦多渥太华 8 日","¥14k–22k"]]},
-  { id:"rio", x:215, y:325, tier:"high", title:"巴西 · 里约热内卢", region:"南美 · 长线", desc:"狂欢节之城：基督像、面包山、科帕卡巴纳海滩，常与伊瓜苏瀑布、布宜诺斯艾利斯组成南美长线，路途较远适合深度游。", spots:["基督像","面包山","科帕卡巴纳海滩","伊瓜苏瀑布","塞勒隆阶梯","桑巴大道"], routes:[["巴西阿根廷 12 天","¥13k–20k"],["巴西+伊瓜苏+智利 14 日","¥16k–24k"],["南美五国深度 18 日","¥22k–35k"]]},
-  { id:"lima", x:160, y:290, tier:"mid", title:"秘鲁 · 利马", region:"南美 · 长线", desc:"印加文明古国：库斯科古城、马丘比丘遗址、的的喀喀湖、纳斯卡线条，高原遗迹集中，是南美文化深度游重点。", spots:["马丘比丘","库斯科","的的喀喀湖","纳斯卡线条","利马老城","彩虹山"], routes:[["秘鲁印加线 8 日","¥10k–16k"],["秘鲁+玻利维亚 10 日","¥12k–18k"],["南美安第斯环线 15 日","¥18k–28k"]]},
-  { id:"sydney", x:830, y:410, tier:"high", title:"澳大利亚 · 悉尼", region:"大洋洲 · 高端", desc:"南半球门户：悉尼歌剧院、海港大桥、邦迪海滩、蓝山国家公园，常与墨尔本、黄金海岸、大堡礁及新西兰连线。", spots:["悉尼歌剧院","海港大桥","邦迪海滩","蓝山","黄金海岸","大堡礁"], routes:[["澳新 12 天跟团","¥15k–24k"],["澳洲东海岸悉尼墨尔本 10 日","¥14k–22k"],["澳洲大堡礁凯恩斯 10 日","¥15k–23k"]]},
-  { id:"auckland", x:900, y:360, tier:"high", title:"新西兰 · 奥克兰", region:"大洋洲 · 高端", desc:"自然景观纯净：皇后镇、米尔福德峡湾、罗托鲁瓦地热、霍比屯、库克山，南北岛风光多样，徒步与自驾线路成熟。", spots:["皇后镇","米尔福德峡湾","罗托鲁瓦","霍比屯","库克山","瓦纳卡"], routes:[["新西兰南北岛 10 日","¥14k–22k"],["新西兰南岛深度 8 日","¥13k–20k"],["澳新连线 12 日","¥15k–24k"]]}
+  // ===== 亚洲 · 东亚 =====
+  { id:"beijing", x:700, y:100, tier:"cheap", title:"中国 · 北京", region:"东亚 · 国内",
+    desc:"首都经典环线，历史古迹与都市景观并存：中轴线上的故宫、天安门，北方雄关八达岭长城，皇家园林颐和园，天坛祭天建筑群，行程成熟轻松，适合首次到访。",
+    spots:["故宫博物院","八达岭长城","颐和园","天坛公园","南锣鼓巷","鸟巢水立方"],
+    routes:[
+      ["北京经典 3 日（市区+长城）","¥1.5k–3k"],
+      ["北京+承德避暑山庄 5 日","¥3k–4.5k"],
+      ["北京+天津双城 4 日","¥2.5k–4k"]
+    ]},
+  { id:"xian", x:640, y:165, tier:"cheap", title:"中国 · 西安", region:"东亚 · 国内",
+    desc:"十三朝古都，兵马俑军阵、古城墙、大雁塔、回民街构成历史文化线，可延伸华山登山与洛阳龙门石窟，是西北游的核心起点。",
+    spots:["秦始皇兵马俑","西安古城墙","大雁塔","回民街","华清宫","大唐不夜城"],
+    routes:[
+      ["西安市区+兵马俑 3 日","¥1.5k–2.8k"],
+      ["西安+华山 4 日","¥2.5k–4k"],
+      ["西安+洛阳河南线 5 日","¥3k–4.5k"]
+    ]},
+  { id:"chengdu", x:600, y:215, tier:"cheap", title:"中国 · 成都", region:"东亚 · 国内",
+    desc:"天府之国，慢生活与美食并存：大熊猫繁育基地、宽窄巷子、锦里、都江堰、青城山，可衔接九寨沟、黄龙与川西高原风光。",
+    spots:["熊猫基地","宽窄巷子","锦里古街","都江堰","青城山","武侯祠"],
+    routes:[
+      ["成都市区+熊猫 3 日","¥1.5k–2.8k"],
+      ["成都+九寨沟黄龙 5 日","¥3.5k–5.5k"],
+      ["成都+乐山峨眉山 4 日","¥2.8k–4.5k"]
+    ]},
+  { id:"tokyo", x:880, y:150, tier:"mid", title:"日本 · 东京", region:"东亚 · 中档",
+    desc:"都市与传统交融：浅草寺雷门、晴空塔、涩谷十字路口，近郊富士山、箱根温泉、镰仓海岸，常与大阪、京都、奈良连线逛本州。",
+    spots:["浅草寺","晴空塔","涩谷十字路口","富士山五合目","箱根温泉","镰仓海岸"],
+    routes:[
+      ["东京+箱根富士山 5 日","¥6k–9k"],
+      ["日本本州东京大阪京都 7 日","¥7k–11k"],
+      ["北海道札幌小樽 6 日","¥8k–13k"]
+    ]},
+  { id:"seoul", x:770, y:100, tier:"cheap", title:"韩国 · 首尔", region:"东亚 · 经济型",
+    desc:"韩流与古城结合：景福宫、明洞、弘大、汉江公园，近郊济州岛海岛、南怡岛，签证便利、航程短，适合短途周末游。",
+    spots:["景福宫","明洞商圈","弘大街区","汉江公园","济州岛","南怡岛"],
+    routes:[
+      ["首尔+济州岛 5 日","¥3.5k–5.5k"],
+      ["首尔近郊小法兰西 4 日","¥3k–4.5k"],
+      ["首尔+釜山 5 日","¥3.5k–5k"]
+    ]},
+
+  // ===== 东南亚 =====
+  { id:"bangkok", x:745, y:290, tier:"cheap", title:"泰国 · 曼谷", region:"东南亚 · 经济型",
+    desc:"性价比出境首选，金碧辉煌的大皇宫、玉佛寺，湄南河沿岸寺庙，丹嫩沙多水上市场，可延伸芭提雅海滨、清迈古城或普吉岛跳岛。",
+    spots:["大皇宫玉佛寺","湄南河","水上市场","芭提雅海滩","清迈古城","普吉岛"],
+    routes:[
+      ["曼谷+芭提雅 6 日","¥3k–5k"],
+      ["曼谷+清迈北南线 7 日","¥3.5k–5.5k"],
+      ["普吉岛海岛跳岛 5 日","¥3.5k–6k"]
+    ]},
+  { id:"singapore", x:845, y:342, tier:"mid", title:"新加坡", region:"东南亚 · 中档",
+    desc:"花园城市，干净有序：滨海湾花园、鱼尾狮公园、圣淘沙岛、乌节路，城市景观与亲子乐园集中，适合短途精致游。",
+    spots:["滨海湾花园","鱼尾狮公园","圣淘沙岛","乌节路","新加坡动物园","克拉码头"],
+    routes:[
+      ["新加坡城市精华 4 日","¥6k–9k"],
+      ["新加坡+民丹岛 5 日","¥7k–10k"],
+      ["新马双子星（新+马）6 日","¥6k–9k"]
+    ]},
+  { id:"kuala", x:800, y:318, tier:"cheap", title:"马来西亚 · 吉隆坡", region:"东南亚 · 经济型",
+    desc:"双子塔地标、茨厂街、国家清真寺，近郊马六甲古城、云顶高原，可与槟城美食、沙巴海岛连线，物价友好。",
+    spots:["双子塔","茨厂街","国家清真寺","马六甲古城","云顶高原","槟城"],
+    routes:[
+      ["吉隆坡+马六甲 5 日","¥3k–5k"],
+      ["吉隆坡+槟城美食线 6 日","¥3.5k–5.5k"],
+      ["沙巴亚庇海岛 5 日","¥4k–6k"]
+    ]},
+  { id:"hanoi", x:680, y:250, tier:"cheap", title:"越南 · 河内", region:"东南亚 · 经济型",
+    desc:"法式殖民风情与传统街巷并存：还剑湖、三十六行街、河内大教堂，下龙湾喀斯特海湾为世界遗产，可延伸岘港、胡志明市。",
+    spots:["还剑湖","三十六行街","河内大教堂","下龙湾","岘港","会安古城"],
+    routes:[
+      ["河内+下龙湾 4 日","¥2.5k–4k"],
+      ["河内+岘港会安 6 日","¥3.5k–5.5k"],
+      ["越南北南环线 8 日","¥4.5k–7k"]
+    ]},
+
+  // ===== 南亚 =====
+  { id:"newdelhi", x:570, y:148, tier:"mid", title:"印度 · 新德里", region:"南亚 · 中档",
+    desc:"历史与宗教氛围浓厚：红堡、顾特卜塔、印度门，近郊阿格拉泰姬陵、斋浦尔粉色之城，构成经典金三角线路。",
+    spots:["红堡","印度门","顾特卜塔","泰姬陵","斋浦尔","风之宫殿"],
+    routes:[
+      ["德里+阿格拉+斋浦尔金三角 7 日","¥7k–11k"],
+      ["印度北部文化线 9 日","¥8k–13k"]
+    ]},
+
+  // ===== 欧洲 =====
+  { id:"paris", x:430, y:118, tier:"high", title:"法国 · 巴黎", region:"欧洲 · 高端",
+    desc:"浪漫与艺术之都：埃菲尔铁塔、卢浮宫、塞纳河、香榭丽舍大街、凡尔赛宫，是法意瑞西线的核心站点，周边可逛里昂、尼斯蔚蓝海岸。",
+    spots:["埃菲尔铁塔","卢浮宫","塞纳河","凡尔赛宫","香榭丽舍","尼斯海岸"],
+    routes:[
+      ["法意瑞经典 10–12 日","¥12k–22k"],
+      ["法国深度 8 日（巴黎+蔚蓝海岸）","¥11k–18k"],
+      ["巴黎+卢瓦尔河谷城堡 6 日","¥10k–16k"]
+    ]},
+  { id:"rome", x:490, y:150, tier:"high", title:"意大利 · 罗马", region:"欧洲 · 高端",
+    desc:"千年古城：斗兽场、许愿池、万神殿、梵蒂冈博物馆，可延伸佛罗伦萨、威尼斯、米兰、五渔村，艺术与古城之旅丰富。",
+    spots:["罗马斗兽场","许愿池","万神殿","梵蒂冈","佛罗伦萨","威尼斯"],
+    routes:[
+      ["意大利深度 8 日","¥11k–18k"],
+      ["法意瑞连线（见巴黎线）","¥12k–22k"],
+      ["意大利南部+西西里 10 日","¥13k–20k"]
+    ]},
+  { id:"barcelona", x:350, y:160, tier:"high", title:"西班牙 · 巴塞罗那", region:"欧洲 · 高端",
+    desc:"高迪建筑与地中海风情：圣家堂、巴特罗之家、兰布拉大道、哥特区，可延伸马德里、塞维利亚、安达卢西亚白色小镇。",
+    spots:["圣家堂","巴特罗之家","兰布拉大道","哥特区","马德里","塞维利亚"],
+    routes:[
+      ["西班牙葡萄牙 10–12 日","¥11k–18k"],
+      ["西班牙南部安达卢西亚 8 日","¥10k–16k"],
+      ["巴萨+马德里双城 7 日","¥10k–15k"]
+    ]},
+  { id:"swiss", x:475, y:95, tier:"high", title:"瑞士 · 阿尔卑斯", region:"欧洲 · 高端",
+    desc:"雪山湖泊风光：少女峰、马特洪峰、日内瓦湖、卢塞恩古城、因特拉肯，火车观景路线成熟，常与法意连成西线。",
+    spots:["少女峰","马特洪峰","日内瓦湖","卢塞恩","因特拉肯","苏黎世"],
+    routes:[
+      ["瑞士深度 8 日","¥15k–24k"],
+      ["法意瑞 12 日连线","¥12k–22k"],
+      ["瑞士+奥地利阿尔卑 10 日","¥14k–22k"]
+    ]},
+  { id:"london", x:380, y:85, tier:"high", title:"英国 · 伦敦", region:"欧洲 · 高端",
+    desc:"经典英伦：大本钟、伦敦眼、大英博物馆、白金汉宫、威斯敏斯特教堂，可延伸爱丁堡、湖区、牛津剑桥，历史街区保存完整。",
+    spots:["大本钟","伦敦眼","大英博物馆","白金汉宫","爱丁堡","湖区"],
+    routes:[
+      ["英国英格兰+苏格兰 10 日","¥14k–22k"],
+      ["伦敦+牛津剑桥 7 日","¥12k–18k"],
+      ["英国爱尔兰连线 12 日","¥15k–24k"]
+    ]},
+
+  // ===== 非洲 =====
+  { id:"kenya", x:500, y:255, tier:"mid", title:"肯尼亚 · 马赛马拉", region:"非洲 · 中档至高端",
+    desc:"动物大迁徙核心观测地，乘越野车追踪狮子、象群、角马、斑马，兼顾安博塞利乞力马扎罗山景与内罗毕城市风貌。",
+    spots:["马赛马拉","安博塞利","乞力马扎罗山","内罗毕","纳瓦沙湖","桑布鲁"],
+    routes:[
+      ["肯尼亚 8 天越野团","¥10k–16k"],
+      ["肯尼亚+坦桑尼亚大迁徙 10 日","¥14k–22k"],
+      ["东非野奢 12 日","¥18k–30k"]
+    ]},
+  { id:"egypt", x:440, y:200, tier:"mid", title:"埃及 · 开罗", region:"非洲 · 中档",
+    desc:"千年文明：金字塔、狮身人面像、埃及博物馆、卡尔纳克神庙，尼罗河游船串联卢克索、阿斯旺，沙漠与红海度假可选。",
+    spots:["吉萨金字塔","狮身人面像","埃及博物馆","卢克索神庙","尼罗河","红海赫尔格达"],
+    routes:[
+      ["埃及开罗+卢克索 8 日","¥7k–12k"],
+      ["埃及尼罗河游轮 10 日","¥9k–15k"],
+      ["埃及+红海度假 10 日","¥10k–16k"]
+    ]},
+  { id:"morocco", x:375, y:235, tier:"mid", title:"摩洛哥 · 马拉喀什", region:"非洲 · 中档",
+    desc:"北非风情：红色古城马拉喀什、卡萨布兰卡哈桑二世清真寺、菲斯老城、撒哈拉沙漠、蓝色小镇舍夫沙万，色彩浓郁出片。",
+    spots:["马拉喀什","卡萨布兰卡","菲斯老城","撒哈拉沙漠","舍夫沙万","瓦尔扎扎特"],
+    routes:[
+      ["摩洛哥环线 10 日","¥9k–14k"],
+      ["摩洛哥深度+沙漠 12 日","¥11k–17k"],
+      ["西葡摩三国连线 14 日","¥13k–20k"]
+    ]},
+
+  // ===== 北美 =====
+  { id:"ny", x:215, y:135, tier:"high", title:"美国 · 纽约", region:"北美 · 高端",
+    desc:"美东门户：自由女神像、时代广场、帝国大厦、大都会博物馆、中央公园，常与华盛顿、波士顿、费城连线游览。",
+    spots:["自由女神像","时代广场","帝国大厦","大都会博物馆","中央公园","华盛顿"],
+    routes:[
+      ["美东 10 天跟团","¥16k–26k"],
+      ["纽约+华盛顿+波士顿 9 日","¥15k–24k"],
+      ["美东+尼亚加拉瀑布 11 日","¥17k–27k"]
+    ]},
+  { id:"la", x:120, y:180, tier:"high", title:"美国 · 洛杉矶", region:"北美 · 高端",
+    desc:"西海岸娱乐之都：好莱坞、环球影城、圣莫尼卡海滩，常与旧金山、拉斯维加斯、大峡谷、黄石公园连线。",
+    spots:["好莱坞","环球影城","圣莫尼卡海滩","旧金山","拉斯维加斯","大峡谷"],
+    routes:[
+      ["美西 10 天跟团","¥15k–25k"],
+      ["洛杉矶+旧金山+拉斯维加斯 8 日","¥14k–22k"],
+      ["美西+黄石公园 12 日","¥18k–28k"]
+    ]},
+  { id:"vancouver", x:140, y:100, tier:"high", title:"加拿大 · 温哥华", region:"北美 · 高端",
+    desc:"西海岸花园城市：斯坦利公园、格兰维尔岛、惠斯勒雪山，可延伸落基山脉班夫、贾斯珀国家公园与尼亚加拉瀑布。",
+    spots:["斯坦利公园","格兰维尔岛","惠斯勒","班夫国家公园","贾斯珀","尼亚加拉瀑布"],
+    routes:[
+      ["加拿大落基山 10 日","¥16k–25k"],
+      ["温哥华+班夫+卡尔加里 9 日","¥15k–23k"],
+      ["加东多伦多渥太华 8 日","¥14k–22k"]
+    ]},
+
+  // ===== 南美 =====
+  { id:"rio", x:215, y:325, tier:"high", title:"巴西 · 里约热内卢", region:"南美 · 长线",
+    desc:"狂欢节之城：基督像、面包山、科帕卡巴纳海滩，常与伊瓜苏瀑布、布宜诺斯艾利斯组成南美长线，路途较远适合深度游。",
+    spots:["基督像","面包山","科帕卡巴纳海滩","伊瓜苏瀑布","塞勒隆阶梯","桑巴大道"],
+    routes:[
+      ["巴西阿根廷 12 天","¥13k–20k"],
+      ["巴西+伊瓜苏+智利 14 日","¥16k–24k"],
+      ["南美五国深度 18 日","¥22k–35k"]
+    ]},
+  { id:"lima", x:160, y:290, tier:"mid", title:"秘鲁 · 利马", region:"南美 · 长线",
+    desc:"印加文明古国：库斯科古城、马丘比丘遗址、的的喀喀湖、纳斯卡线条，高原遗迹集中，是南美文化深度游重点。",
+    spots:["马丘比丘","库斯科","的的喀喀湖","纳斯卡线条","利马老城","彩虹山"],
+    routes:[
+      ["秘鲁印加线 8 日","¥10k–16k"],
+      ["秘鲁+玻利维亚 10 日","¥12k–18k"],
+      ["南美安第斯环线 15 日","¥18k–28k"]
+    ]},
+
+  // ===== 大洋洲 =====
+  { id:"sydney", x:830, y:410, tier:"high", title:"澳大利亚 · 悉尼", region:"大洋洲 · 高端",
+    desc:"南半球门户：悉尼歌剧院、海港大桥、邦迪海滩、蓝山国家公园，常与墨尔本、黄金海岸、大堡礁及新西兰连线。",
+    spots:["悉尼歌剧院","海港大桥","邦迪海滩","蓝山","黄金海岸","大堡礁"],
+    routes:[
+      ["澳新 12 天跟团","¥15k–24k"],
+      ["澳洲东海岸悉尼墨尔本 10 日","¥14k–22k"],
+      ["澳洲大堡礁凯恩斯 10 日","¥15k–23k"]
+    ]},
+  { id:"auckland", x:915, y:352, tier:"high", title:"新西兰 · 奥克兰", region:"大洋洲 · 高端",
+    desc:"自然景观纯净：皇后镇、米尔福德峡湾、罗托鲁瓦地热、霍比屯、库克山，南北岛风光多样，徒步与自驾线路成熟。",
+    spots:["皇后镇","米尔福德峡湾","罗托鲁瓦","霍比屯","库克山","瓦纳卡"],
+    routes:[
+      ["新西兰南北岛 10 日","¥14k–22k"],
+      ["新西兰南岛深度 8 日","¥13k–20k"],
+      ["澳新连线 12 日","¥15k–24k"]
+    ]}
 ];
+
 const tierColor = { cheap:"#38c172", mid:"#f6b73c", high:"#e74c3c" };
 const imgs = {
   beijing:["https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BiBxbcW3PoqaD7xfKMGcIzXEnK4","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Dsr5boZj8oBH57x4PaPcNGD3nne","https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ew96bHw2vo6f2UxCdCucOixknRh"],
@@ -227,59 +474,123 @@ const foods = {
   auckland:["青口贝","鹿肉","三文鱼","帕瓦洛娃甜点","肉派","长相思白葡萄酒"]
 };
 const markers = document.getElementById('markers');
+
+// 地图为固定视图（不缩放、不平移），仅支持点击标注查看详情
 const svg = document.getElementById('mapSvg');
-const world = document.getElementById('world');
-const wrap = document.getElementById('mapWrap');
-let k=1, tx=0, ty=0, drag=false, moved=false, last=null;
-const MIN_K=1, MAX_K=4;
-function apply(){ world.setAttribute('transform',`translate(${tx} ${ty}) scale(${k})`); }
-function svgPoint(e){ const r=svg.getBoundingClientRect(); return { x:(e.clientX-r.left)/r.width*1000, y:(e.clientY-r.top)/r.height*520 }; }
-function zoomAt(cx,cy,factor){ const k2=Math.min(MAX_K,Math.max(MIN_K,k*factor)); const px=(cx-tx)/k, py=(cy-ty)/k; tx=cx-k2*px; ty=cy-k2*py; k=k2; apply(); }
-svg.addEventListener('wheel',e=>{ e.preventDefault(); const p=svgPoint(e); zoomAt(p.x,p.y,e.deltaY<0?1.12:0.9); },{passive:false});
-svg.addEventListener('pointerdown',e=>{ drag=true; moved=false; last=svgPoint(e); wrap.classList.add('dragging'); });
-svg.addEventListener('pointermove',e=>{ if(!drag) return; const p=svgPoint(e); if(Math.abs(p.x-last.x)+Math.abs(p.y-last.y)>2) moved=true; tx+=p.x-last.x; ty+=p.y-last.y; last=p; apply(); });
-svg.addEventListener('pointerup',()=>{ drag=false; wrap.classList.remove('dragging'); });
-svg.addEventListener('click',e=>{ if(moved) return; const g=e.target.closest('.spot'); if(!g) return; const d=data.find(x=>x.id===g.dataset.id); if(d) showDetail(d); });
-document.getElementById('zoomIn').onclick=()=>zoomAt(500,260,1.2);
-document.getElementById('zoomOut').onclick=()=>zoomAt(500,260,0.85);
-document.getElementById('zoomReset').onclick=()=>{ k=1; tx=0; ty=0; apply(); };
+svg.addEventListener('click',e=>{
+  const g=e.target.closest('.spot');
+  if(!g) return;
+  const d=data.find(x=>x.id===g.dataset.id);
+  if(d) showDetail(d);
+});
+
 function renderMarkers(filter){
   markers.innerHTML = "";
-  data.forEach(d=>{ if(filter!=="all" && d.tier!==filter) return;
+  data.forEach(d=>{
+    if(filter!=="all" && d.tier!==filter) return;
     const g = document.createElementNS("http://www.w3.org/2000/svg","g");
-    g.setAttribute("class","spot"); g.dataset.id=d.id;
+    g.setAttribute("class","spot");
+    g.dataset.id=d.id;
     g.setAttribute("transform",`translate(${d.x},${d.y})`);
     const name = d.title.split(" · ")[1]||d.title;
     const low = d.routes[0][1].split("–")[0];
-    g.innerHTML = `<circle r="15" fill="none" stroke="${tierColor[d.tier]}" opacity=".4"/><circle class="main" r="9" fill="${tierColor[d.tier]}"/><text y="-20" text-anchor="middle">${name}</text><text class="price" y="26" text-anchor="middle" fill="${tierColor[d.tier]}">${low}起</text>`;
-    markers.appendChild(g); });
+    const thumb = (imgArr[d.id]||[])[0] || "";
+    const nameW = name.length*11.5;
+    const w = thumb ? (26+nameW+7) : (9+nameW+8);
+    const left = -w/2;
+    const textX = thumb ? left+23 : left+9;
+    const thumbEl = thumb ? `
+      <clipPath id="clip-${d.id}"><circle cx="${(left+11).toFixed(1)}" cy="-23" r="8"/></clipPath>
+      <image href="${thumb}" x="${(left+3).toFixed(1)}" y="-31" width="16" height="16" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-${d.id})"/>` : "";
+    g.innerHTML = `
+      <rect x="${left.toFixed(1)}" y="-34" width="${w.toFixed(1)}" height="22" rx="11"
+            fill="rgba(9,26,33,.82)" stroke="${tierColor[d.tier]}" stroke-opacity=".45" stroke-width="1"/>
+      ${thumbEl}
+      <text x="${textX.toFixed(1)}" y="-18.5" text-anchor="start">${name}</text>
+      <circle r="11" fill="none" stroke="${tierColor[d.tier]}" opacity=".35"/>
+      <circle class="main" r="7" fill="${tierColor[d.tier]}" stroke="#0d2129" stroke-width="1.5"/>
+      <text class="price" y="23" text-anchor="middle" fill="${tierColor[d.tier]}">${low}起</text>`;
+    markers.appendChild(g);
+  });
 }
-const title=document.getElementById('d-title'), region=document.getElementById('d-region'), desc=document.getElementById('d-desc'), spots=document.getElementById('d-spots'), list=document.getElementById('d-list');
+
+const title=document.getElementById('d-title'),
+      region=document.getElementById('d-region'),
+      desc=document.getElementById('d-desc'),
+      spots=document.getElementById('d-spots'),
+      list=document.getElementById('d-list');
+
 function showDetail(d){
-  title.textContent=d.title; region.textContent=d.region; desc.textContent=d.desc;
-  const arr=imgArr[d.id]||[]; const img=document.getElementById('d-photo-img');
+  title.textContent=d.title;
+  region.textContent=d.region;
+  desc.textContent=d.desc;
+  const arr=imgArr[d.id]||[];
+  const img=document.getElementById('d-photo-img');
   if(arr[0]){ img.src=arr[0]; img.style.display="block"; } else { img.style.display="none"; }
   document.getElementById('d-gallery').innerHTML = arr.slice(1).map(u=>`<div class="g-item"><img src="${u}" loading="lazy" alt="${d.title}"></div>`).join("");
   spots.innerHTML = d.spots.map(s=>`<span>${s}</span>`).join("");
   document.getElementById('d-food').innerHTML = (foods[d.id]||[]).map(f=>`<span>🍜 ${f}</span>`).join("");
   list.innerHTML = '<li><span class="route-name">线路 / 行程</span><span class="price">人均参考</span></li>';
-  d.routes.forEach(r=>{ list.innerHTML += `<li><span class="route-name">${r[0]}</span><span class="price">${r[1]}</span></li>`; });
+  d.routes.forEach(r=>{
+    list.innerHTML += `<li><span class="route-name">${r[0]}</span><span class="price">${r[1]}</span></li>`;
+  });
 }
+
+// 卡片
 const cards=document.getElementById('cards');
 const groups = [
-  { tier:"cheap", h:"🗺️ 东亚 · 国内及东南亚", t:"经济实惠，签证便利", p:"国内北京、西安、成都等成熟环线；周边泰国、越南、马来西亚、韩国短途出境，团费友好、航程短，适合假期有限或首次出境。", r:"国内团 ¥1.5k–5.5k / 泰国越南 ¥2.5k–6k / 韩国 ¥3k–5.5k" },
-  { tier:"mid", h:"🦁 非洲 · 南亚 · 东南亚中档", t:"主题鲜明，性价比适中", p:"肯尼亚野生动物、埃及金字塔、摩洛哥北非风情、印度金三角，以及新加坡城市花园。线路主题性强，适合有明确目的地偏好的旅行者。", r:"肯尼亚 ¥10k–16k / 埃及 ¥7k–12k / 摩洛哥 ¥9k–14k / 新加坡 ¥6k–9k" },
-  { tier:"high", h:"🏛️ 欧美 · 大洋洲 · 南美长线", t:"高端，适合长假深度游", p:"欧洲法意瑞德英西经典西线，北美美加都市与国家公园，大洋洲澳新纯净风光，南美巴西秘鲁长线。机票、酒店占比高，建议提前预订。", r:"欧洲 ¥11k–24k / 美加 ¥14k–28k / 澳新 ¥13k–24k / 南美 ¥10k–35k" }
+  { tier:"cheap", h:"🗺️ 东亚 · 国内及东南亚", t:"经济实惠，签证便利",
+    p:"国内北京、西安、成都等成熟环线；周边泰国、越南、马来西亚、韩国短途出境，团费友好、航程短，适合假期有限或首次出境。",
+    r:"国内团 ¥1.5k–5.5k / 泰国越南 ¥2.5k–6k / 韩国 ¥3k–5.5k" },
+  { tier:"mid", h:"🦁 非洲 · 南亚 · 东南亚中档", t:"主题鲜明，性价比适中",
+    p:"肯尼亚野生动物、埃及金字塔、摩洛哥北非风情、印度金三角，以及新加坡城市花园。线路主题性强，适合有明确目的地偏好的旅行者。",
+    r:"肯尼亚 ¥10k–16k / 埃及 ¥7k–12k / 摩洛哥 ¥9k–14k / 新加坡 ¥6k–9k" },
+  { tier:"high", h:"🏛️ 欧美 · 大洋洲 · 南美长线", t:"高端，适合长假深度游",
+    p:"欧洲法意瑞德英西经典西线，北美美加都市与国家公园，大洋洲澳新纯净风光，南美巴西秘鲁长线。机票、酒店占比高，建议提前预订。",
+    r:"欧洲 ¥11k–24k / 美加 ¥14k–28k / 澳新 ¥13k–24k / 南美 ¥10k–35k" }
 ];
-cards.innerHTML = groups.map(g=>`<div class="card ${g.tier==='cheap'?'':g.tier}"><h3>${g.h}</h3><div class="tag">${g.t}</div><p>${g.p}</p><div class="budget">${g.r}</div></div>`).join("");
+cards.innerHTML = groups.map(g=>`
+  <div class="card ${g.tier==='cheap'?'':g.tier}">
+    <h3>${g.h}</h3><div class="tag">${g.t}</div>
+    <p>${g.p}</p>
+    <div class="budget">${g.r}</div>
+  </div>`).join("");
+
+// 目的地画廊
 const gallery=document.getElementById('gallery');
 const tierLabel={cheap:"经济型",mid:"中档",high:"高端"};
 function renderGallery(filter){
-  gallery.innerHTML = data.filter(d=>filter==="all"||d.tier===filter).map(d=>`<div class="g-card" data-id="${d.id}"><div class="g-photo"><img src="${(imgArr[d.id]||[""])[0]}" alt="${d.title}" loading="lazy"></div><div class="g-body"><h3>${d.title}</h3><span class="g-tag ${d.tier}">${tierLabel[d.tier]}</span><div class="g-price">${d.routes[0][1]} 起</div></div></div>`).join("");
-  gallery.querySelectorAll('.g-card').forEach(c=>{ c.addEventListener('click',()=>{ const d=data.find(x=>x.id===c.dataset.id); if(d) showDetail(d); window.scrollTo({top:0,behavior:"smooth"}); }); });
+  gallery.innerHTML = data.filter(d=>filter==="all"||d.tier===filter).map(d=>`
+    <div class="g-card" data-id="${d.id}">
+      <div class="g-photo"><img src="${(imgArr[d.id]||[""])[0]}" alt="${d.title}" loading="lazy"></div>
+      <div class="g-body">
+        <h3>${d.title}</h3>
+        <span class="g-tag ${d.tier}">${tierLabel[d.tier]}</span>
+        <div class="g-price">${d.routes[0][1]} 起</div>
+      </div>
+    </div>`).join("");
+  gallery.querySelectorAll('.g-card').forEach(c=>{
+    c.addEventListener('click',()=>{
+      const d=data.find(x=>x.id===c.dataset.id);
+      if(d) showDetail(d);
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
 }
-document.querySelectorAll('#filters button').forEach(btn=>{ btn.addEventListener('click',()=>{ document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderMarkers(btn.dataset.filter); renderGallery(btn.dataset.filter); }); });
-renderMarkers("all"); renderGallery("all"); showDetail(data[0]);
+
+// 筛选
+document.querySelectorAll('#filters button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMarkers(btn.dataset.filter);
+    renderGallery(btn.dataset.filter);
+  });
+});
+
+renderMarkers("all");
+renderGallery("all");
+showDetail(data[0]);
 </script>
 </body>
 </html>
